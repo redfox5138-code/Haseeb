@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do You Love Me?</title>
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffe6f0, #ffccff);
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+  }
+
+  h1 {
+    margin-bottom: 50px;
+    color: #ff3399;
+    text-shadow: 3px 3px 10px #ff66cc;
+  }
+
+  #buttons {
+    position: relative;
+    width: 300px;
+    height: 150px;
+  }
+
+  button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  }
+
+  #yes {
+    background: linear-gradient(45deg, #ff4d4d, #ff1a75);
+    color: white;
+    box-shadow: 0 0 20px #ff66cc, 0 0 40px #ff3399;
+  }
+
+  #no {
+    background: linear-gradient(45deg, #3399ff, #33ccff);
+    color: white;
+    position: absolute;
+  }
+
+  #heart {
+    font-size: 80px;
+    color: #ff1a75;
+    display: none;
+    animation: heartBeat 1s infinite alternate;
+    margin-top: 30px;
+  }
+
+  #name {
+    display: none;
+    font-size: 36px;
+    color: #ff0066;
+    margin-top: 20px;
+    font-weight: bold;
+    text-shadow: 2px 2px 15px #ff99cc, 0 0 20px #ff3399, 0 0 30px #ff66cc;
+    animation: nameGlow 1s infinite alternate;
+  }
+
+  @keyframes heartBeat {
+    0% { transform: scale(1); opacity: 0.8; text-shadow: 0 0 10px #ff66cc; }
+    100% { transform: scale(1.5); opacity: 1; text-shadow: 0 0 40px #ff3399, 0 0 60px #ff66cc; }
+  }
+
+  @keyframes nameGlow {
+    0% { text-shadow: 2px 2px 15px #ff99cc, 0 0 20px #ff3399; color: #ff0066; }
+    50% { text-shadow: 4px 4px 25px #ff66cc, 0 0 30px #ff3399; color: #ff1a75; }
+    100% { text-shadow: 2px 2px 15px #ff99cc, 0 0 20px #ff3399; color: #ff0066; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Do You Love Me?</h1>
+<div id="buttons">
+  <button id="yes">Yes</button>
+  <button id="no">No</button>
+</div>
+<div id="heart">💖</div>
+<div id="name">Haseeb Atta</div>
+
+<script>
+const noBtn = document.getElementById('no');
+const yesBtn = document.getElementById('yes');
+const heart = document.getElementById('heart');
+const nameDisplay = document.getElementById('name');
+
+noBtn.addEventListener('mouseenter', () => {
+  const x = Math.random() * 200 - 100; // random left-right
+  const y = Math.random() * 100 - 50;  // random top-bottom
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+yesBtn.addEventListener('click', () => {
+  heart.style.display = 'block';
+  nameDisplay.style.display = 'block';
+
+  // Add a premium burst effect
+  const burst = document.createElement('div');
+  burst.textContent = '✨';
+  burst.style.position = 'absolute';
+  burst.style.fontSize = '40px';
+  burst.style.top = Math.random() * window.innerHeight + 'px';
+  burst.style.left = Math.random() * window.innerWidth + 'px';
+  burst.style.animation = 'burst 1s forwards';
+  document.body.appendChild(burst);
+  setTimeout(() => burst.remove(), 1000);
+});
+
+</script>
+
+<style>
+@keyframes burst {
+  0% { opacity: 1; transform: scale(0); }
+  100% { opacity: 0; transform: scale(2) rotate(360deg); }
+}
+</style>
+
+</body>
+</html>
